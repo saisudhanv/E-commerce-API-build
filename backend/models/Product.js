@@ -10,4 +10,7 @@ const productSchema = new mongoose.Schema({
     numReviews: {type:Number, default:0}
 }, {timestamps:true});
 
+// create text index for full-text search capability
+productSchema.index({name: 'text', description: 'text'});
+
 export default mongoose.model("Product", productSchema);
